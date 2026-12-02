@@ -58,7 +58,7 @@
     <h1>Where dreams find their address</h1>
     <p class="intro">Imagine a place designed with your every convenience and well-being in mind. A place with clean air and plush landscape. A place where the finer detail has both value and meaning. A place you'll want to return to again and again.<span class="intro-close">That's Park Central for you.</span></p>
     <div class="btn-row hero-cta">
-      <a class="btn champagne" data-lead="hero" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20please%20share%20the%20layout%20and%20available%20plots%20at%20Park%20Central%2C%20Dundigal." target="_blank" rel="noopener"><svg class="wa-glyph" viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 24.6 3 16 3zm7 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1.1 2.6 1.3.4.2.6.3.7.4.1.3.1 1-.2 1.8z"/></svg>Check available plots</a>
+      <a class="btn champagne" data-lead="hero" href="#layout">Check available plots</a>
       <a class="btn ghost" data-lead="hero-call" href="tel:+917893684545">Call 789 368 4545</a>
     </div>
   </div>
@@ -67,7 +67,7 @@
 <section class="stat-band">
   <div class="wrap stats">
     <div class="stat"><div class="label">Prices start at</div><div class="value">₹38,000 / sq. yd.</div></div>
-    <div class="stat"><div class="label">Total plots</div><div class="value">77</div><div class="sublabel">67 sold &middot; 10 available</div></div>
+    <div class="stat"><div class="label">Total plots</div><div class="value">77</div><div class="sublabel" id="avail-stat">67 sold &middot; 10 available</div></div>
     <div class="stat"><div class="label">Location</div><div class="value">Dundigal</div></div>
   </div>
 </section>
@@ -224,14 +224,14 @@
       <h2>Layout plan</h2>
       <hr class="survey">
     </div>
-    <div id="layout" class="plan-layout">
+    <div id="layout" class="plan-layout" style="scroll-margin-top:90px">
       <figure class="plan-figure">
         <img src="/assets/img/park2024-2-updated-RegNo-and-Date-2-Aug-24.jpg?v=3" alt="Park Central layout plan" loading="lazy">
       </figure>
       <aside class="avail-panel">
         <h3>Available plots</h3>
-        <p class="avail-sub">10 of 77 remaining</p>
-        <table class="avail-table">
+        <p class="avail-sub" id="avail-sub">10 of 77 remaining</p>
+        <table class="avail-table" id="avail-table">
           <thead>
             <tr><th>Plot</th><th>As per layout</th><th>Actual on ground</th></tr>
           </thead>
@@ -347,6 +347,24 @@
   <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 24.6 3 16 3zm7 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1.1 2.6 1.3.4.2.6.3.7.4.1.3.1 1-.2 1.8z"/></svg>
 </button>
 
+<script>
+/* Available plots: always read live from the booking system. The static list above is only the fallback if the system cannot be reached. */
+(function(){
+  var API="https://epic-reserve-api.onrender.com", TOTAL=77;
+  /* the page loads pictures as you scroll, which can push the plots down after the jump, so land on them again once things settle */
+  var hb=document.querySelector('a[data-lead="hero"][href="#layout"]'), L=document.getElementById("layout");
+  if(hb&&L) hb.addEventListener("click",function(e){e.preventDefault();var go=function(b){L.scrollIntoView({behavior:b,block:"start"})};go("auto");[500,1200,2500].forEach(function(t){setTimeout(function(){go("auto")},t)});history.replaceState(null,"","#layout")});
+  fetch(API+"/api/config",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    var p=j&&j.projects&&j.projects.parkcentral; if(!p||!p.plots) return;
+    var ids=Object.keys(p.plots).sort(function(a,b){return a-b}), tb=document.querySelector("#avail-table tbody");
+    if(!tb) return;
+    tb.innerHTML=ids.map(function(n){var x=p.plots[n],l=x.layoutArea||x.area;return '<tr'+(l!==x.area?' class="diff"':'')+'><td>'+n+'</td><td>'+l+'</td><td>'+x.area+'</td></tr>'}).join("");
+    var a=ids.length, sub=document.getElementById("avail-sub"), st=document.getElementById("avail-stat");
+    if(sub) sub.textContent=a+" of "+TOTAL+" remaining";
+    if(st) st.innerHTML=(TOTAL-a)+" sold &middot; "+a+" available";
+  }).catch(function(){});
+})();
+</script>
 <script src="/assets/main.js?v=44"></script>
 </body>
 </html>
