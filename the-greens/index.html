@@ -57,7 +57,7 @@
     <h1>Tomorrow's prime location &mdash; available at today's price</h1>
     <p class="intro">The Greens lies in immediate proximity to the upcoming Bharat Future City &mdash; a 30,000-acre, master-planned development envisioned to accommodate 25 to 30 lakh residents.<span class="intro-close">Arrive before the city does.</span></p>
     <div class="btn-row hero-cta">
-      <a class="btn champagne" data-lead="hero" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20please%20share%20the%20layout%20and%20available%20plots%20at%20The%20Greens%2C%20Kadthal." target="_blank" rel="noopener"><svg class="wa-glyph" viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 24.6 3 16 3zm7 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1.1 2.6 1.3.4.2.6.3.7.4.1.3.1 1-.2 1.8z"/></svg>Check available plots</a>
+      <a class="btn champagne" data-lead="hero" href="#availability">Check available plots</a>
       <a class="btn ghost" data-lead="hero-call" href="tel:+917893684545">Call 789 368 4545</a>
     </div>
   </div>
@@ -127,9 +127,15 @@
       <img src="/assets/img/greens-layout-plan.jpg" alt="The Greens layout plan" loading="lazy">
       <figcaption>RERA and DTCP Approved &middot; Kadthal, Hyderabad</figcaption>
     </figure>
+    <div id="availability" class="reveal" style="max-width:560px;margin:44px auto 0;text-align:left;scroll-margin-top:100px">
+      <h3 style="font-family:'Sitka','Cambria',serif;font-weight:400;font-size:1.5rem;margin:0 0 4px;text-align:center">Available plots</h3>
+      <p class="avail-sub" id="gr-sub" style="text-align:center;margin:0 0 18px">Checking the latest availability&hellip;</p>
+      <table class="avail-table" id="gr-table"><thead><tr><th>Plot</th><th>Size (sq. yds.)</th><th>Facing</th></tr></thead><tbody></tbody></table>
+      <p class="avail-foot" id="gr-foot" style="text-align:center">Updated live. Please call 789 368 4545 for the latest.</p>
+    </div>
     <div class="plan-cta reveal">
       <p class="plan-avail"><strong>28 plots at Kadthal, inside the Future City zone.</strong> The best time to enter a growth corridor is before everyone else does.</p>
-      <a class="btn solid" data-lead="layout" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20check%20plot%20availability%20at%20The%20Greens%2C%20Kadthal." target="_blank" rel="noopener">Check availability on WhatsApp</a>
+      <a class="btn solid" data-lead="layout" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20check%20plot%20availability%20at%20The%20Greens%2C%20Kadthal." target="_blank" rel="noopener">Ask us on WhatsApp</a>
     </div>
     <div class="plan-3d reveal" style="margin-top:64px;text-align:center">
       <span class="eyebrow">New</span>
@@ -274,6 +280,21 @@
   <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 24.6 3 16 3zm7 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1.1 2.6 1.3.4.2.6.3.7.4.1.3.1 1-.2 1.8z"/></svg>
 </button>
 
+<script>
+/* Available plots: always read live from the booking system. */
+(function(){
+  var API="https://epic-reserve-api.onrender.com";
+  var hb=document.querySelector('a[data-lead="hero"][href="#availability"]'), L=document.getElementById("availability");
+  if(hb&&L) hb.addEventListener("click",function(e){e.preventDefault();var go=function(){L.scrollIntoView({behavior:"auto",block:"start"})};go();[500,1200,2500].forEach(function(t){setTimeout(go,t)});history.replaceState(null,"","#availability")});
+  fetch(API+"/api/config",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    var p=j&&j.projects&&j.projects.greens; if(!p||!p.plots) return;
+    var ids=Object.keys(p.plots).sort(function(a,b){return a-b}), tb=document.querySelector("#gr-table tbody");
+    tb.innerHTML=ids.map(function(n){var x=p.plots[n];return '<tr><td>'+n+'</td><td>'+x.area+'</td><td>'+(x.facing?x.facing.charAt(0).toUpperCase()+x.facing.slice(1):"")+(x.corner?" &middot; Corner":"")+'</td></tr>'}).join("");
+    document.getElementById("gr-sub").textContent=ids.length?ids.length+" of 28 plots available":"All plots are currently booked";
+    document.getElementById("gr-foot").textContent="Updated live. Please call 789 368 4545 or WhatsApp us for details.";
+  }).catch(function(){var s=document.getElementById("gr-sub");if(s)s.textContent="Please call or WhatsApp 789 368 4545 for the latest availability."});
+})();
+</script>
 <script src="/assets/main.js?v=44"></script>
 </body>
 </html>
