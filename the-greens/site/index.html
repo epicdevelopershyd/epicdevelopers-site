@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Greens · రోడ్ ఎత్తులు</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1d2a1f; --muted:#5b665c; --paper:#f4f1ea; --card:rgba(255,255,255,.94); --green:#2F5F27; --red:#c8261e; --road:#4a4d52; --pave:#b9b4a8; --plot:#e8e2d2; --park:#8cc46a; --line:#7c766a; }
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; background:var(--paper); color:var(--ink); font-family:'Noto Sans Telugu',system-ui,sans-serif; overflow:hidden; }
+#gl { position:fixed; inset:0; }
+header { position:fixed; top:0; left:0; right:0; padding:10px 14px 8px; background:linear-gradient(var(--paper) 70%, rgba(244,241,234,0)); pointer-events:none; z-index:5; }
+header h1 { margin:0; font-size:17px; line-height:1.35; color:var(--green); }
+header p { margin:2px 0 0; font-size:12.5px; line-height:1.45; color:var(--muted); max-width:640px; }
+header b { color:var(--red); }
+#bar { position:fixed; left:0; right:0; bottom:0; display:flex; gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); overflow-x:auto; background:linear-gradient(rgba(244,241,234,0), var(--paper) 35%); z-index:6; }
+#bar button { flex:0 0 auto; font:inherit; font-size:13.5px; padding:8px 13px; border-radius:20px; border:1px solid #cfc8b8; background:#fff; color:var(--ink); }
+#bar button.on { background:var(--green); color:#fff; border-color:var(--green); }
+#tbl { position:fixed; right:10px; top:86px; bottom:64px; width:min(360px, calc(100% - 20px)); background:var(--card); border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.15); overflow:auto; z-index:7; display:none; }
+#tbl.show { display:block; }
+#tbl h2 { margin:0; padding:10px 12px 4px; font-size:14.5px; color:var(--green); }
+#tbl p { margin:0; padding:0 12px 8px; font-size:12px; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:7px 8px; text-align:left; border-top:1px solid #e6e0d2; }
+th { font-size:11.5px; color:var(--muted); font-weight:600; position:sticky; top:0; background:#faf8f3; }
+td.h { font-weight:700; color:var(--red); white-space:nowrap; }
+tr[data-k] { cursor:pointer; } tr[data-k]:active { background:#efe9dc; }
+.lbl { font-family:'Noto Sans Telugu',system-ui,sans-serif; font-size:12px; color:var(--ink); white-space:nowrap; text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff; pointer-events:none; }
+.peg { background:var(--red); color:#fff; border-radius:6px; padding:1px 6px 2px; font-weight:700; font-size:13px; text-shadow:none; line-height:1.25; text-align:center; }
+.peg i { display:block; font-style:normal; font-weight:400; font-size:10.5px; opacity:.9; }
+.plotno { font-size:13px; font-weight:600; color:#6d5f3e; }
+.park { font-size:12.5px; font-weight:600; color:#2e5e1c; }
+.st { background:#fff; border:1px solid #9aa; border-radius:5px; padding:0 5px; font-size:11.5px; }
+.n { font-weight:700; font-size:15px; color:var(--red); }
+body.print header, body.print #bar { display:none; }
+@media (max-width:600px) { header h1 { font-size:15px; } header p { font-size:11.5px; } .peg { font-size:12px; } }
+</style>
+</head>
+<body>
+<div id="gl"></div>
+<header>
+  <h1>ది గ్రీన్స్, కడ్తాల్ — రోడ్ ఎత్తులు (సైట్ కోసం)</h1>
+  <p>ఎంట్రన్స్ దగ్గర <b>0'-0"</b> నుంచి మొదలై, ప్రతి <b>50 అడుగులకి 3 అంగుళాలు</b> పెరుగుతుంది. దక్షిణం చివర (690'-9") <b>3'-6"</b>. ఎర్ర గుర్తులు = 50 అడుగులకి ఒక పెగ్. <span id="exnote"></span></p>
+</header>
+<div id="tbl">
+  <h2>పెగ్‌ల వారీగా రోడ్ ఎత్తు</h2>
+  <p>ఎత్తు అంటే ఎంట్రన్స్ (0'-0") కంటే ఎంత ఎత్తు. వరుసని తాకితే ఆ పెగ్ దగ్గరికి వెళ్తుంది.</p>
+  <table><thead><tr><th>పెగ్</th><th>ఎంట్రన్స్ నుంచి దూరం</th><th>రోడ్ ఎత్తు</th><th>పక్కన ప్లాట్లు</th></tr></thead><tbody id="tb"></tbody></table>
+  <p style="padding-top:8px">MEP కన్సల్టెంట్ డ్రాయింగ్ R2 (08-12-2026) ప్రకారం · M/s Epic Developers</p>
+</div>
+<div id="bar">
+  <button data-v="over" class="on">మొత్తం</button>
+  <button data-v="entr">ఎంట్రన్స్ నుంచి</button>
+  <button data-v="side">పక్క నుంచి</button>
+  <button data-v="parks">పార్కుల దగ్గర</button>
+  <button data-v="top">పై నుంచి</button>
+  <button id="bt">పట్టిక</button>
+  <button id="bx">ఎత్తు ×5</button>
+</div>
+<script id="data" type="application/json">{"site": [[1.07, -24.88], [-2.09, 30.67], [23.06, 29.39], [49.7, 28.04], [69.42, 27.26], [100.7, 26.3], [166.37, 25.16], [206.11, 24.68], [213.03, 24.42], [207.37, -24.87], [176.69, -24.71], [135.6, -24.38], [67.25, -24.59], [1.07, -24.88]], "layout": [[[209.52, -6.09], [181.23, -6.09]], [[210.93, 6.1], [181.23, 6.1]], [[158.6, -24.56], [158.6, -6.09]], [[158.6, 6.1], [158.6, 25.29]], [[146.41, -24.47], [146.41, -6.09]], [[146.4, 6.1], [146.4, 25.5]], [[134.21, -24.39], [134.21, -6.09]], [[134.21, 6.1], [134.21, 25.72]], [[122.02, -24.42], [122.02, -6.09]], [[122.02, 6.1], [122.02, 25.93]], [[109.83, -24.46], [109.83, -6.09]], [[109.83, 6.1], [109.83, 26.14]], [[97.64, -24.5], [97.64, -6.1]], [[97.64, 6.1], [97.64, 26.39]], [[85.45, -24.54], [85.45, -6.1]], [[85.44, 6.1], [85.44, 26.77]], [[73.25, -24.57], [73.25, -6.1]], [[73.25, 6.1], [73.25, 27.14]], [[61.06, -24.62], [61.06, -6.1]], [[61.06, 6.09], [61.06, 27.59]], [[48.87, 6.09], [48.87, 28.08]], [[48.87, -24.67], [48.87, -6.1]], [[36.68, -24.72], [36.68, -6.1]], [[24.49, -24.78], [24.49, -6.1]], [[12.29, -24.83], [12.29, -6.1]], [[36.68, 6.09], [36.68, 28.7]], [[24.48, 6.09], [24.48, 29.32]], [[12.29, 6.09], [12.29, 29.94]], [[171.17, -6.09], [0.0, -6.1]], [[171.17, 6.1], [-0.69, 6.09]], [[171.17, 6.1], [171.17, 25.1]], [[181.23, 6.1], [181.23, 25.1]], [[171.17, -24.66], [171.17, -6.09]], [[181.23, -24.66], [181.23, -6.09]]], "plots": [{"no": 14, "side": "W", "s0": -0.05, "s1": 12.29, "mid": 6.12, "sg": -1}, {"no": 15, "side": "E", "s0": -0.66, "s1": 12.29, "mid": 5.81, "sg": 1}, {"no": 13, "side": "W", "s0": 12.29, "s1": 24.49, "mid": 18.39, "sg": -1}, {"no": 16, "side": "E", "s0": 12.29, "s1": 24.49, "mid": 18.39, "sg": 1}, {"no": 12, "side": "W", "s0": 24.49, "s1": 36.68, "mid": 30.59, "sg": -1}, {"no": 17, "side": "E", "s0": 24.49, "s1": 36.68, "mid": 30.59, "sg": 1}, {"no": 11, "side": "W", "s0": 36.68, "s1": 48.87, "mid": 42.77, "sg": -1}, {"no": 18, "side": "E", "s0": 36.68, "s1": 48.87, "mid": 42.77, "sg": 1}, {"no": 10, "side": "W", "s0": 48.87, "s1": 61.06, "mid": 54.97, "sg": -1}, {"no": 19, "side": "E", "s0": 48.87, "s1": 61.06, "mid": 54.97, "sg": 1}, {"no": 9, "side": "W", "s0": 61.06, "s1": 73.25, "mid": 67.16, "sg": -1}, {"no": 20, "side": "E", "s0": 61.06, "s1": 73.25, "mid": 67.16, "sg": 1}, {"no": 8, "side": "W", "s0": 73.25, "s1": 85.45, "mid": 79.35, "sg": -1}, {"no": 21, "side": "E", "s0": 73.25, "s1": 85.45, "mid": 79.35, "sg": 1}, {"no": 7, "side": "W", "s0": 85.45, "s1": 97.64, "mid": 91.55, "sg": -1}, {"no": 22, "side": "E", "s0": 85.45, "s1": 97.64, "mid": 91.55, "sg": 1}, {"no": 6, "side": "W", "s0": 97.64, "s1": 109.83, "mid": 103.73, "sg": -1}, {"no": 23, "side": "E", "s0": 97.64, "s1": 109.83, "mid": 103.73, "sg": 1}, {"no": 5, "side": "W", "s0": 109.83, "s1": 122.02, "mid": 115.92, "sg": -1}, {"no": 24, "side": "E", "s0": 109.83, "s1": 122.02, "mid": 115.92, "sg": 1}, {"no": 4, "side": "W", "s0": 122.02, "s1": 134.21, "mid": 128.12, "sg": -1}, {"no": 25, "side": "E", "s0": 122.02, "s1": 134.21, "mid": 128.12, "sg": 1}, {"no": 3, "side": "W", "s0": 134.21, "s1": 146.41, "mid": 140.31, "sg": -1}, {"no": 26, "side": "E", "s0": 134.21, "s1": 146.41, "mid": 140.31, "sg": 1}, {"no": 2, "side": "W", "s0": 146.41, "s1": 158.6, "mid": 152.5, "sg": -1}, {"no": 27, "side": "E", "s0": 146.41, "s1": 158.6, "mid": 152.5, "sg": 1}, {"no": 1, "side": "W", "s0": 158.6, "s1": 171.17, "mid": 164.88, "sg": -1}, {"no": 28, "side": "E", "s0": 158.6, "s1": 171.17, "mid": 164.88, "sg": 1}], "parks": [[[181.23, -24.66], [181.23, -6.09], [209.53, -6.09], [207.37, -24.87]], [[181.23, 25.1], [181.23, 6.1], [210.92, 6.11], [213.03, 24.42]]], "half": 6.096, "kerb": 4.267, "septic": [207.0, 7.6, 2.6, 5.2], "pegs": [{"k": 0, "ft": 0, "h": 0, "s": 0.0, "w": [14], "e": [15]}, {"k": 1, "ft": 50, "h": 3, "s": 15.24, "w": [13], "e": [16]}, {"k": 2, "ft": 100, "h": 6, "s": 30.48, "w": [12], "e": [17]}, {"k": 3, "ft": 150, "h": 9, "s": 45.72, "w": [11], "e": [18]}, {"k": 4, "ft": 200, "h": 12, "s": 60.96, "w": [9, 10], "e": [19, 20]}, {"k": 5, "ft": 250, "h": 15, "s": 76.2, "w": [8], "e": [21]}, {"k": 6, "ft": 300, "h": 18, "s": 91.44, "w": [7], "e": [22]}, {"k": 7, "ft": 350, "h": 21, "s": 106.68, "w": [6], "e": [23]}, {"k": 8, "ft": 400, "h": 24, "s": 121.92, "w": [4, 5], "e": [24, 25]}, {"k": 9, "ft": 450, "h": 27, "s": 137.16, "w": [3], "e": [26]}, {"k": 10, "ft": 500, "h": 30, "s": 152.4, "w": [2], "e": [27]}, {"k": 11, "ft": 550, "h": 33, "s": 167.64, "w": [1], "e": [28]}, {"k": 12, "ft": 600, "h": 36, "s": 182.88, "w": [], "e": []}, {"k": 13, "ft": 650, "h": 39, "s": 198.12, "w": [], "e": []}, {"k": 14, "ft": 690.75, "h": 42, "s": 210.541, "w": [], "e": []}]}</script>
+<script src="/the-greens/3d/js/three.min.js"></script>
+<script src="/the-greens/3d/js/OrbitControls.js"></script>
+<script src="/the-greens/3d/js/CSS2DRenderer.js"></script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+if (location.search.includes('print')) document.body.classList.add('print');
+const IN = 0.0254, H = D.half, K = D.kerb, PEGS = D.pegs, SEND = PEGS[PEGS.length - 1].s;
+let EX = 5;
+const hIn = s => { if (s <= 0) return 0; for (let i = 1; i < PEGS.length; i++) if (s <= PEGS[i].s) { const a = PEGS[i - 1], b = PEGS[i]; return a.h + (b.h - a.h) * (s - a.s) / (b.s - a.s); } return PEGS[PEGS.length - 1].h; };
+const RY = s => hIn(Math.min(Math.max(s, 0), SEND)) * IN * EX + 0.05;
+const fi = h => Math.floor(h / 12) + "'-" + (h % 12) + '"';
+const V = (s, t, y) => new THREE.Vector3(t, y, s);
+
+const host = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); host.appendChild(renderer.domElement);
+const lr = new THREE.CSS2DRenderer(); lr.domElement.style.position = 'absolute'; lr.domElement.style.inset = '0'; lr.domElement.style.pointerEvents = 'none'; host.appendChild(lr.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf4f1ea);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.3, 3000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true; controls.maxPolarAngle = Math.PI * 0.49;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a907c, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(-80, 140, 60); scene.add(sun);
+const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.9, side: THREE.DoubleSide }, o || {}));
+const dyn = new THREE.Group(); scene.add(dyn);
+
+function label(html, cls, s, t, y, grp) { const el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.innerHTML = html; const o = new THREE.CSS2DObject(el); o.position.copy(V(s, t, y)); (grp || scene).add(o); return o; }
+function flat(pts, y, mat) { const shp = pts.map(p => new THREE.Vector2(p[1], p[0])); const tri = THREE.ShapeUtils.triangulateShape(shp, []); const pos = []; shp.forEach(v => pos.push(v.x, y, v.y)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex([].concat(...tri)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); scene.add(m); return m; }
+function line(pts, y, color, grp) { const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => V(p[0], p[1], typeof y === 'function' ? y(p[0], p[1]) : y))); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color })); (grp || scene).add(l); return l; }
+function box(s0, s1, t0, t1, y0, y1, mat, grp) { const g = new THREE.BoxGeometry(Math.abs(t1 - t0), Math.max(y1 - y0, 0.01), Math.abs(s1 - s0)); const m = new THREE.Mesh(g, mat); m.position.set((t0 + t1) / 2, (y0 + y1) / 2, (s0 + s1) / 2); (grp || scene).add(m); return m; }
+
+// ground, plots, parks (at ground level)
+flat(D.site, 0, M(0xd9cfb6));
+line(D.site, 0.03, 0x6d6656);
+D.layout.forEach(l => line(l, 0.03, 0x8a8372));
+D.parks.forEach(p => { flat(p, 0.02, M(0x9cc97a)); line(p.concat([p[0]]), 0.04, 0x4e7f34); });
+label('చిల్డ్రన్స్ పార్క్', 'park', 196, -15.5, 0.6); label('వాకర్స్ పార్క్', 'park', 194, 15.5, 0.6);
+D.plots.forEach(p => label(String(p.no), 'plotno', p.mid, p.sg * 15, 0.3));
+// main road outside the entrance
+flat([[-10.06, -40], [-10.06, 40], [0, 40], [0, -40]], 0.0, M(0x6b6e73));
+label('మెయిన్ రోడ్ (33 అడుగులు)', 'st', -5, -26, 0.4);
+// structures
+box(182.0, 186.9, -23.6, -15.6, 0, 0.6, M(0x35a7e8)); label('సంప్', 'st', 184.5, -19.6, 1.3);
+const sp = D.septic; box(sp[0], sp[0] + sp[2], sp[1], sp[1] + sp[3], 0, 0.6, M(0x8d6e4f)); label('సెప్టిక్ ట్యాంక్ (20,000 లీ.)', 'st', sp[0] + 1.3, sp[1] + 2.6, 1.3);
+label('N ↑', 'n', -14, 0, 0.5);
+
+function road() {
+  dyn.clear(); dyn.children.forEach(c => c.geometry && c.geometry.dispose());
+  const pos = [], idx = [], col = [], cRoad = new THREE.Color(0x4a4d52), cPave = new THREE.Color(0xb3ada0);
+  const strip = (s0, s1, ts) => { const st = 1.5; for (let s = s0; s < s1 - 1e-6; s += st) { const a = s, b = Math.min(s + st, s1); for (let i = 0; i < ts.length - 1; i++) { const [t0, c0] = ts[i], [t1] = ts[i + 1]; const n = pos.length / 3; [[a, t0], [a, t1], [b, t1], [b, t0]].forEach(([ss, tt]) => { pos.push(tt, RY(ss), ss); col.push(c0.r, c0.g, c0.b); }); idx.push(n, n + 1, n + 2, n, n + 2, n + 3); } } };
+  const prof = [[-H, cPave], [-K, cRoad], [K, cPave], [H, cPave]];
+  strip(0, 171.17, prof); strip(171.17, 181.23, [[-24.66, cRoad], [25.1, cRoad]]); strip(181.23, SEND, prof);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  dyn.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })));
+  // embankment sides
+  const sk = (pts) => { const p = [], ix = []; pts.forEach((q, i) => { p.push(q[1], RY(q[0]), q[0], q[1], 0, q[0]); if (i) { const k = 2 * i; ix.push(k - 2, k - 1, k, k - 1, k + 1, k); } }); const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); gg.setIndex(ix); gg.computeVertexNormals(); dyn.add(new THREE.Mesh(gg, M(0xb58a5a))); };
+  const along = (a, b, t) => { const r = []; for (let s = a; s < b; s += 2) r.push([s, t]); r.push([b, t]); return r; };
+  sk(along(0, 171.17, -H)); sk(along(0, 171.17, H)); sk(along(181.23, SEND, -H)); sk(along(181.23, SEND, H));
+  sk([[171.17, -24.66], [171.17, -H]]); sk([[171.17, H], [171.17, 25.1]]); sk([[181.23, -24.66], [181.23, -H]]); sk([[181.23, H], [181.23, 25.1]]);
+  sk([[SEND, -H], [SEND, H]]);
+  // centre line
+  line(along(0, SEND, 0), (s) => RY(s) + 0.02, 0xffffff, dyn);
+  // speed breaker / gutter at the entrance
+  box(0.3, 1.2, -K, K, RY(0.6), RY(0.6) + 0.12, M(0xf2c230), dyn);
+  // pegs
+  PEGS.forEach(p => {
+    const y = RY(p.s);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, y + 1.6, 8), M(0xc8261e)); rod.position.set(H + 0.4, (y + 1.6) / 2, p.s); dyn.add(rod);
+    box(p.s - 0.12, p.s + 0.12, -H, H, y + 0.01, y + 0.05, M(0xc8261e), dyn);
+    label(fi(p.h) + '<i>' + (p.k === 14 ? "690'-9\"" : p.ft + "'") + '</i>', 'peg', p.s, H + 0.4, y + 2.3, dyn);
+  });
+  label('స్పీడ్ బ్రేకర్ / గటర్', 'st', 1.5, -K - 4, RY(1) + 0.8, dyn);
+}
+road();
+
+// table
+const tb = document.getElementById('tb');
+PEGS.forEach(p => { const tr = document.createElement('tr'); tr.dataset.k = p.k;
+  const pl = p.w.length || p.e.length ? 'ప్లాట్ ' + p.w.join('-') + ' / ' + p.e.join('-') : (p.k === 12 ? 'క్రాస్ రోడ్ దాటాక, పార్కుల మధ్య' : 'పార్కుల మధ్య రోడ్');
+  tr.innerHTML = '<td>' + (p.k + 1) + '</td><td>' + (p.k === 14 ? "690'-9\"" : p.ft + ' అడుగులు') + '</td><td class="h">' + fi(p.h) + '</td><td>' + (p.k === 0 ? 'ఎంట్రన్స్ (ప్లాట్ 14 / 15)' : pl) + '</td>';
+  tr.onclick = () => go('peg', p); tb.appendChild(tr); });
+
+// views
+let anim = null;
+function fly(p, t) { const asp = innerWidth / innerHeight; if (asp < 0.85) { const m = 1.9; p = p.map((v, i) => t[i] + (v - t[i]) * m); } anim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), st: performance.now() }; }
+function go(v, p) {
+  const ym = RY(105);
+  if (v === 'over') { if (innerWidth / innerHeight < 0.85) { anim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(-30, 165, -75), t1: new THREE.Vector3(0, 0, 112), st: performance.now() }; } else fly([-95, 95, -55], [0, 0, 105]); }
+  if (v === 'entr') fly([-9, 7, -24], [0, RY(40), 40]);
+  if (v === 'side') fly([-62, 9, 105], [0, ym, 105]);
+  if (v === 'parks') fly([-45, 32, 240], [0, RY(190), 186]);
+  if (v === 'top') fly([0.01, 300, 105], [0, 0, 105]);
+  if (v === 'peg') fly([-22, RY(p.s) + 12, p.s - 22], [0, RY(p.s), p.s]);
+}
+document.querySelectorAll('#bar [data-v]').forEach(b => b.onclick = () => { document.querySelectorAll('#bar [data-v]').forEach(x => x.classList.remove('on')); b.classList.add('on'); go(b.dataset.v); });
+const T = document.getElementById('tbl'), bt = document.getElementById('bt');
+bt.onclick = () => { T.classList.toggle('show'); bt.classList.toggle('on', T.classList.contains('show')); };
+const bx = document.getElementById('bx'), exn = document.getElementById('exnote');
+function setEx(e) { EX = e; road(); bx.textContent = e === 1 ? 'ఎత్తు ×5' : 'నిజమైన ఎత్తు'; exn.textContent = e === 1 ? 'ఇప్పుడు నిజమైన ఎత్తులో చూపిస్తోంది.' : 'ఎత్తులు బాగా కనిపించడానికి 5 రెట్లు పెంచి చూపించాం.'; }
+bx.onclick = () => setEx(EX === 1 ? 5 : 1);
+setEx(5);
+
+function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); lr.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+camera.position.set(-95, 95, -55); controls.target.set(0, 0, 105); controls.update(); go('over'); anim && (anim.st -= 2000);
+if (location.hash === '#table') { T.classList.add('show'); bt.classList.add('on'); }
+(function loop() { requestAnimationFrame(loop);
+  if (anim) { const k = Math.min((performance.now() - anim.st) / 900, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e); if (k >= 1) anim = null; }
+  controls.update(); renderer.render(scene, camera); lr.render(scene, camera); })();
+window.__site = { go, setEx, cam: (p, t) => { anim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, T };
+</script>
+</body>
+</html>
