@@ -19,12 +19,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Park Central | A Premium Plotted Development at Dundigal, Hyderabad</title>
-<meta name="description" content="Park Central by Epic Developers — a quiet, private, HMDA-approved premium plotted development at Dundigal, Hyderabad. Fully developed and ready to build. Prices from ₹38,000 per sq. yd.">
+<meta name="description" content="Park Central by Epic Developers — a quiet, private, HMDA-approved premium plotted development at Dundigal, Hyderabad. Fully developed and ready to build. Prices from ₹40,000 per sq. yd.">
 <link rel="icon" href="/assets/img/fav-icon-epic-b.png">
 <link rel="canonical" href="https://www.epicdevelopers.in/parkcentral/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/arch-parkcentral.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/style.css?v=45">
 <meta property="og:title" content="Park Central at Dundigal | Epic Developers">
@@ -32,10 +32,176 @@
 <meta property="og:image" content="https://epicdevelopers.in/assets/img/share-arch.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-</head>
-<body data-project="Park Central" data-project-city="Dundigal" data-ref="PC">
 
-<header class="site-header solid">
+<style>
+/* ============================================================
+   Park Central — premium project page (scoped under .pv)
+   Structure modelled on a luxury developer project page.
+   Epic palette + fonts; shared header/footer/float reused.
+   ============================================================ */
+.pv{ --pv-max: 1200px; }
+.pv main{ background: var(--paper); }
+.pv-sec{ background: var(--paper); }
+
+/* header sits transparent over the hero, then scrolls away */
+.pv .site-header{ position: absolute !important; background: transparent !important; box-shadow: none !important; border: none; }
+.pv .site-header .bar{ border-bottom: none; }
+.pv .site-header.solid{ background: transparent !important; box-shadow: none !important; }
+
+/* ---------- HERO ---------- */
+.pv-hero{
+  position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+  background: var(--hero-img) center 30%/cover no-repeat; color: #fff;
+}
+.pv-hero::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(14,12,8,.5) 0%, rgba(14,12,8,0) 26%, rgba(14,12,8,.18) 54%, rgba(14,12,8,.86) 100%),
+    linear-gradient(90deg, rgba(14,12,8,.6) 0%, rgba(14,12,8,.15) 46%, rgba(14,12,8,0) 70%);
+}
+.pv-hero .pv-hero-inner{ position: relative; z-index:2; width:100%; max-width: var(--pv-max); margin:0 auto; padding: 0 32px 9vh; }
+.pv-hero .pv-kicker{ font-family:"Archivo",sans-serif; font-size:.72rem; letter-spacing:.34em; text-transform:uppercase; color: var(--champagne); margin-bottom: 22px; }
+.pv-hero h1{
+  font-family:"Fraunces",serif; font-weight:300; text-transform:uppercase; letter-spacing:.015em;
+  font-size: clamp(2.7rem, 7.2vw, 6.2rem); line-height: .98; margin: 0; color:#fff;
+}
+.pv-hero .pv-by{ margin-top: 20px; font-family:"Archivo",sans-serif; font-weight:300; font-size: clamp(1rem,1.5vw,1.25rem); color: rgba(255,255,255,.86); letter-spacing:.02em; }
+.pv-hero .pv-by b{ font-weight:500; color:#fff; }
+.pv-hero .pv-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top: 40px; }
+.pv-btn{ display:inline-flex; align-items:center; gap:9px; font-family:"Archivo",sans-serif; font-weight:500; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; padding: 17px 30px; border-radius:2px; cursor:pointer; transition: all .3s ease; border:1px solid transparent; text-decoration:none; }
+.pv-btn.solid{ background: var(--champagne); color: var(--ink); border-color: var(--champagne); }
+.pv-btn.solid:hover{ background:#fff; border-color:#fff; }
+.pv-btn.outline{ background: rgba(255,255,255,.08); color:#fff; border-color: rgba(255,255,255,.65); }
+.pv-btn.outline:hover{ background:#fff; color: var(--ink); border-color:#fff; }
+.pv-crumb{ position:relative; z-index:2; max-width:var(--pv-max); margin: 26px auto 0; padding: 0 32px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color: rgba(255,255,255,.72); }
+.pv-crumb a{ color: rgba(255,255,255,.72); text-decoration:none; }
+.pv-crumb span{ color: rgba(255,255,255,.4); margin:0 10px; }
+.pv-hero .pv-crumb{ margin-top: -6vh; padding-bottom: 5vh; }
+
+/* ---------- STICKY SUB-NAV ---------- */
+.pv-subnav{ position: sticky; top:0; z-index: 60; background:#fff; border-bottom:1px solid var(--line); }
+.pv-subnav .in{ max-width: var(--pv-max); margin:0 auto; padding: 0 32px; display:flex; align-items:center; justify-content:space-between; gap: 20px; height: 66px; }
+.pv-subnav .pv-sn-links{ display:flex; gap: 30px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.pv-subnav .pv-sn-links::-webkit-scrollbar{ display:none; }
+.pv-subnav .pv-sn-links a{ font-family:"Archivo",sans-serif; font-size:.82rem; letter-spacing:.04em; color: var(--stone); text-decoration:none; white-space:nowrap; padding: 6px 0; border-bottom:2px solid transparent; transition: color .25s, border-color .25s; }
+.pv-subnav .pv-sn-links a:hover, .pv-subnav .pv-sn-links a.active{ color: var(--ink); border-color: var(--gold); }
+.pv-subnav .pv-sn-cta{ display:flex; gap: 10px; flex-shrink:0; }
+.pv-sn-btn{ font-family:"Archivo",sans-serif; font-weight:500; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; padding: 11px 20px; border-radius:2px; text-decoration:none; white-space:nowrap; transition: all .25s; }
+.pv-sn-btn.solid{ background: var(--ink); color: var(--paper); }
+.pv-sn-btn.solid:hover{ background: var(--gold); }
+.pv-sn-btn.line{ border:1px solid var(--line); color: var(--ink); }
+.pv-sn-btn.line:hover{ border-color: var(--gold); color: var(--gold); }
+@media (max-width: 900px){ .pv-subnav .pv-sn-cta .line{ display:none; } .pv-subnav .in{ padding: 0 20px; } }
+
+/* ---------- SECTION SHELL ---------- */
+.pv-sec{ padding: 96px 0; }
+.pv-sec .in{ max-width: var(--pv-max); margin:0 auto; padding: 0 32px; }
+.pv-label{ font-family:"Archivo",sans-serif; font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; color: var(--gold); margin-bottom: 20px; }
+.pv-h2{ font-family:"Fraunces",serif; font-weight:300; font-size: clamp(2rem, 4vw, 3.1rem); line-height:1.08; color: var(--ink); margin:0; }
+
+/* ---------- OVERVIEW (about + stats) ---------- */
+.pv-overview .grid{ display:grid; grid-template-columns: 1.55fr 1fr; gap: 72px; align-items:start; }
+.pv-overview .about p{ font-family:"Fraunces",serif; font-weight:300; font-size: clamp(1.35rem, 2.1vw, 1.72rem); line-height:1.52; color: var(--ink-soft); margin: 0 0 24px; }
+.pv-overview .about p.sub{ font-family:"Archivo",sans-serif; font-size: 1rem; line-height:1.72; color: var(--stone); font-weight:300; }
+.pv-stats{ border-top:1px solid var(--line); }
+.pv-stat{ padding: 22px 0; border-bottom:1px solid var(--line); }
+.pv-stat .k{ font-family:"Archivo",sans-serif; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color: var(--stone); }
+.pv-stat .v{ font-family:"Fraunces",serif; font-weight:300; font-size: 2.1rem; line-height:1.1; color: var(--ink); margin-top: 8px; }
+.pv-stat .v small{ font-family:"Archivo",sans-serif; font-size:.9rem; color: var(--stone); }
+.pv-stat .note{ font-family:"Archivo",sans-serif; font-size:.8rem; color: var(--gold); margin-top: 6px; letter-spacing:.02em; }
+
+/* ---------- FILM ---------- */
+.pv-film video{ width:100%; display:block; border-radius:3px; background:#000; aspect-ratio:16/9; object-fit:cover; }
+
+/* ---------- GALLERY ---------- */
+.pv-gallery .grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.pv-gallery figure{ margin:0; overflow:hidden; border-radius:2px; }
+.pv-gallery img{ width:100%; height: 300px; object-fit:cover; display:block; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.pv-gallery figure:hover img{ transform: scale(1.05); }
+.pv-gallery .wide{ grid-column: span 2; }
+.pv-gallery .wide img{ height: 300px; }
+@media (max-width:900px){ .pv-gallery .grid{ grid-template-columns: repeat(2,1fr); } .pv-gallery .wide{ grid-column: span 2; } }
+
+/* ---------- FEATURES (amenities) ---------- */
+.pv-feat .grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: 0 60px; }
+.pv-feat .row{ display:flex; gap:16px; align-items:flex-start; padding: 20px 0; border-bottom:1px solid var(--line); }
+.pv-feat .row .dot{ color: var(--gold); font-size:1.1rem; line-height:1.5; flex-shrink:0; }
+.pv-feat .row p{ margin:0; font-family:"Archivo",sans-serif; font-size:1rem; line-height:1.55; color: var(--ink-soft); }
+@media (max-width:760px){ .pv-feat .grid{ grid-template-columns:1fr; gap:0; } }
+
+/* ---------- LOCATION ---------- */
+.pv-loc .grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:center; }
+.pv-loc .map-frame{ border-radius:3px; overflow:hidden; aspect-ratio: 4/3; border:1px solid var(--line); }
+.pv-loc .map-frame iframe{ width:100%; height:100%; border:0; display:block; }
+.pv-loc .times li{ display:flex; justify-content:space-between; gap:20px; padding: 15px 0; border-bottom:1px solid var(--line); list-style:none; }
+.pv-loc .times ul{ margin: 10px 0 0; padding:0; }
+.pv-loc .times .place{ font-family:"Archivo",sans-serif; font-size:1rem; color: var(--ink-soft); }
+.pv-loc .times .mins{ font-family:"Fraunces",serif; font-weight:300; font-size:1.05rem; color: var(--gold); white-space:nowrap; }
+@media (max-width:900px){ .pv-loc .grid{ grid-template-columns:1fr; gap: 36px; } }
+
+/* ---------- PAYMENT ---------- */
+.pv-pay{ background: var(--paper-deep); }
+.pv-pay .steps{ display:grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 10px; }
+.pv-pay .step{ padding: 30px 0 0; border-top: 2px solid var(--gold); }
+.pv-pay .step .n{ font-family:"Fraunces",serif; font-weight:300; font-size: 2.4rem; color: var(--ink); }
+.pv-pay .step .t{ font-family:"Archivo",sans-serif; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color: var(--stone); margin-top: 8px; }
+.pv-pay .step p{ font-family:"Archivo",sans-serif; font-size:.95rem; color: var(--ink-soft); line-height:1.55; margin: 12px 0 0; }
+.pv-pay .approvals{ margin-top: 56px; display:grid; grid-template-columns: repeat(2,1fr); gap: 14px 40px; border-top:1px solid var(--line); padding-top: 40px; }
+.pv-pay .approvals .a{ display:flex; gap:12px; align-items:center; font-family:"Archivo",sans-serif; font-size:.98rem; color: var(--ink-soft); }
+.pv-pay .approvals .a::before{ content:"✓"; color: var(--gold); font-weight:700; }
+.pv-pay .dl{ display:flex; flex-wrap:wrap; gap: 12px; margin-top: 44px; }
+@media (max-width:760px){ .pv-pay .steps{ grid-template-columns:1fr; gap:0; } .pv-pay .step{ margin-top:22px; } .pv-pay .approvals{ grid-template-columns:1fr; } }
+
+/* ---------- LAYOUT PLAN (reuses existing avail machinery) ---------- */
+.pv-plan .in{ max-width: var(--pv-max); }
+.pv-plan .plan-layout{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items:start; margin-top: 10px; }
+.pv-plan .plan-figure{ margin:0; }
+.pv-plan .plan-figure img{ width:100%; border:1px solid var(--line); border-radius:2px; cursor: zoom-in; display:block; }
+.pv-plan .avail-panel{ background:#fff; border:1px solid var(--line); border-radius:3px; padding: 26px; }
+.pv-plan .avail-panel h3{ font-family:"Fraunces",serif; font-weight:400; font-size:1.4rem; color: var(--ink); margin:0 0 4px; }
+.pv-plan .avail-sub{ font-family:"Archivo",sans-serif; font-size:.82rem; color: var(--gold); letter-spacing:.06em; text-transform:uppercase; margin:0 0 16px; }
+.pv-plan .avail-table{ width:100%; border-collapse:collapse; font-family:"Archivo",sans-serif; }
+.pv-plan .avail-table th{ font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color: var(--stone); font-weight:600; text-align:center; padding:0 6px 10px; border-bottom:1.5px solid rgba(176,141,62,.45); }
+.pv-plan .avail-table td{ text-align:center; font-size:.95rem; color: var(--ink-soft); padding: 9px 6px; border-bottom:1px solid var(--line); }
+.pv-plan .avail-table td:first-child{ font-weight:600; color: var(--ink); }
+.pv-plan .avail-table tr.diff td{ background: rgba(214,188,126,.14); }
+.pv-plan .avail-foot{ font-size:.74rem; color: var(--stone); line-height:1.5; margin: 14px 0 20px; }
+.pv-plan .avail-cta{ display:block; text-align:center; background: var(--ink); color: var(--paper); font-family:"Archivo",sans-serif; font-weight:500; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; padding: 15px; border-radius:2px; text-decoration:none; transition: background .25s; }
+.pv-plan .avail-cta:hover{ background: var(--gold); }
+.pv-plan .permit{ text-align:center; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color: var(--stone); margin-top: 22px; }
+@media (max-width:900px){ .pv-plan .plan-layout{ grid-template-columns:1fr; gap: 28px; } }
+
+/* ---------- ENQUIRE (callback form) ---------- */
+.pv-enquire{ background: var(--ink); color:#fff; }
+.pv-enquire .in{ max-width: 820px; text-align:center; }
+.pv-enquire .pv-label{ color: var(--champagne); }
+.pv-enquire .pv-h2{ color:#fff; }
+.pv-enquire .cb-form{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top: 36px; }
+.pv-enquire .cb-form input{ flex:1 1 240px; max-width:300px; padding: 15px 18px; border:1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color:#fff; border-radius:2px; font-family:"Archivo",sans-serif; font-size:1rem; }
+.pv-enquire .cb-form input::placeholder{ color: rgba(255,255,255,.5); }
+.pv-enquire .cb-form input:focus{ outline:none; border-color: var(--champagne); }
+.pv-enquire .cb-hp{ position:absolute; left:-9999px; }
+.pv-enquire .cb-form button{ flex: 0 0 auto; background: var(--champagne); color: var(--ink); border:none; font-family:"Archivo",sans-serif; font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; padding: 15px 30px; border-radius:2px; cursor:pointer; transition: background .25s; }
+.pv-enquire .cb-form button:hover{ background:#fff; }
+.pv-enquire .cb-note{ font-size:.82rem; color: rgba(255,255,255,.6); margin-top: 18px; }
+.pv-enquire .cb-note a{ color: var(--champagne); }
+.pv-enquire .cb-err{ color:#ffcf9a; margin-top:14px; font-size:.9rem; }
+.pv-enquire .cb-done-title{ color:#fff; font-family:"Fraunces",serif; font-weight:300; }
+.pv-enquire .cb-done-text{ color: rgba(255,255,255,.8); }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 760px){
+  .pv-sec{ padding: 64px 0; }
+  .pv-sec .in, .pv-hero .pv-hero-inner, .pv-crumb{ padding-left:22px; padding-right:22px; }
+  .pv-overview .grid{ grid-template-columns:1fr; gap: 44px; }
+  .pv-gallery img{ height: 220px; }
+  .pv-hero{ min-height: 92vh; }
+}
+</style>
+</head>
+<body class="pv" data-project="Park Central" data-project-city="Dundigal" data-ref="PC">
+
+<header class="site-header">
   <div class="bar">
     <a class="brand" href="/"><img src="/assets/img/epicdevelopers_logo_white.png" alt="Epic Developers"></a>
     <button class="nav-toggle" aria-expanded="false" aria-label="Menu">☰</button>
@@ -50,174 +216,94 @@
   </div>
 </header>
 
-<section class="page-hero has-bg" style="--hero-img:url('/assets/img/arch-parkcentral.jpg')">
-  <div class="wrap">
-    <div class="tag-row"><span class="plot-tag now">Selling now</span><span class="plot-tag">All Approvals Obtained</span></div>
-    <img class="proj-logo" src="/assets/img/pc-logo_h.svg" alt="Park Central">
-    <div class="hero-loc">At Dundigal, Hyderabad</div>
-    <h1>Where dreams find their address</h1>
-    <p class="intro">Imagine a place designed with your every convenience and well-being in mind. A place with clean air and plush landscape. A place where the finer detail has both value and meaning. A place you'll want to return to again and again.<span class="intro-close">That's Park Central for you.</span></p>
-    <div class="btn-row hero-cta">
-      <a class="btn champagne" data-lead="hero" href="#layout">Check available plots</a>
-      <a class="btn ghost" data-lead="hero-call" href="tel:+917893684545">Call 789 368 4545</a>
+<!-- ========================= HERO ========================= -->
+<section class="pv-hero" style="--hero-img:url('/assets/img/arch-parkcentral.jpg')">
+  <div class="pv-hero-inner">
+    <div class="pv-kicker">Dundigal, Hyderabad · Selling now</div>
+    <h1>Park Central</h1>
+    <div class="pv-by">by <b>Epic Developers</b></div>
+    <div class="pv-cta">
+      <a class="pv-btn solid" data-lead="hero" href="/assets/docs/Park-Central-Brochure.pdf?v=3" target="_blank" rel="noopener">Download Brochure</a>
+      <a class="pv-btn outline" data-lead="hero-enq" href="#enquire">Register Interest</a>
+    </div>
+  </div>
+  <div class="pv-crumb"><a href="/">Home</a><span>/</span><a href="/#completed">Projects</a><span>/</span>Park Central</div>
+</section>
+
+<!-- ========================= STICKY SUB-NAV ========================= -->
+<nav class="pv-subnav" id="pv-subnav" aria-label="Section navigation">
+  <div class="in">
+    <div class="pv-sn-links">
+      <a href="#overview">Overview</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#layout">Layout &amp; Plots</a>
+      <a href="#features">Features</a>
+      <a href="#location">Location</a>
+      <a href="#payment">Payment</a>
+    </div>
+    <div class="pv-sn-cta">
+      <a class="pv-sn-btn line" href="/assets/docs/Park-Central-Brochure.pdf?v=3" target="_blank" rel="noopener">Brochure</a>
+      <a class="pv-sn-btn solid" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========================= OVERVIEW ========================= -->
+<section class="pv-sec pv-overview" id="overview">
+  <div class="in">
+    <div class="grid">
+      <div class="about reveal">
+        <div class="pv-label">About the project</div>
+        <p>Park Central is a quiet, private and beautifully developed premium plotted community at Dundigal — Hyderabad's northern growth corridor — set away from the hustle, yet minutes from the Outer Ring Road.</p>
+        <p class="sub">An HMDA-approved, fully developed layout with black-topped roads, underground utilities, avenue plantation and landscaped parks — ready for you to build your home on. Homes are already rising inside the gates, in a community visibly taking shape. With a proposed IT park across 300+ acres nearby and the government incentivising companies to set up here, Dundigal is set for strong growth.</p>
+        <p class="sub">East and west facing villa plots, each marked on the ground, with clear marketable title and leading banks on panel. The place to build your dream home — and your legacy.</p>
+      </div>
+      <aside class="pv-stats reveal">
+        <div class="pv-stat"><div class="k">Starting price</div><div class="v">₹40,000 <small>/ sq. yd.</small></div></div>
+        <div class="pv-stat"><div class="k">Status</div><div class="v">Ready</div><div class="note">All approvals obtained</div></div>
+        <div class="pv-stat"><div class="k">Plots</div><div class="v">77 <small>total</small></div><div class="note" id="avail-stat">10 available</div></div>
+        <div class="pv-stat"><div class="k">Payment</div><div class="v">₹5,00,000</div><div class="note">advance · balance in 30 days</div></div>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="stat-band">
-  <div class="wrap stats">
-    <div class="stat"><div class="label">Prices start at</div><div class="value">₹38,000 / sq. yd.</div></div>
-    <div class="stat"><div class="label">Total plots</div><div class="value">77</div><div class="sublabel" id="avail-stat">67 sold &middot; 10 available</div></div>
-    <div class="stat"><div class="label">Location</div><div class="value">Dundigal</div></div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Park Central</span>
-      <h2>The film</h2>
-      <hr class="survey">
-    </div>
-    <div class="pc-film reveal">
+<!-- ========================= FILM ========================= -->
+<section class="pv-sec pv-film" style="padding-top:0">
+  <div class="in">
+    <div class="pv-label">Park Central · The film</div>
+    <div class="pv-film reveal" style="margin-top:22px">
       <video controls playsinline preload="none" poster="/assets/img/parkcentral-film-poster.jpg">
         <source src="/assets/video/parkcentral-film.mp4?v=4" type="video/mp4">
       </video>
     </div>
   </div>
 </section>
-<section class="tint">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Current pricing</span>
-      <h2>Pricing and payment</h2>
-      <hr class="survey">
-    </div>
-    <div class="price-grid reveal">
-      <div class="price-cell"><div class="p-label">West facing plots</div><div class="p-value">&#8377;38,000<span> / sq. yd.</span></div></div>
-      <div class="price-cell"><div class="p-label">East facing plots</div><div class="p-value">+&#8377;1,000<span> / sq. yd.</span></div></div>
-    </div>
-    <p class="price-note reveal">Full payment within 40 days of booking. Sale deed executed upon receipt of 100% of the plot cost. Applicable stamp duty and registration charges extra.</p>
-    <div class="btn-row reveal" style="margin-top:36px">
-      <a class="btn solid" href="/assets/docs/Park-Central-Brochure.pdf?v=3" target="_blank" rel="noopener">Download Brochure</a>
-      <a class="btn" href="#layout">View Layout &amp; Available Plots</a>
-      <a class="btn" href="/assets/docs/Park-Central-Price-List.pdf?v=6" target="_blank" rel="noopener">Download Price List</a>
+
+<!-- ========================= GALLERY ========================= -->
+<section class="pv-sec pv-gallery" id="gallery" style="background:var(--paper-deep)">
+  <div class="in">
+    <div class="pv-label">Gallery</div>
+    <h2 class="pv-h2">Inside the gates</h2>
+    <div class="grid reveal" style="margin-top:36px">
+      <figure class="wide"><img src="/assets/img/arch-parkcentral.jpg" alt="Park Central entrance arch and landscaping" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-hero-1-gate.jpg" alt="Through the entrance gates of Park Central" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-hero-2-avenue.jpg" alt="A tree-lined internal avenue at Park Central" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-hero-3-road.jpg" alt="An internal road at Park Central with homes coming up" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-homes-rising.jpg" alt="Homes under construction at Park Central" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-avenues2.jpg" alt="Avenue plantation and street lighting at Park Central" loading="lazy"></figure>
+      <figure><img src="/assets/img/parkcentral-hero-4-plot72.jpg" alt="A marked plot at Park Central" loading="lazy"></figure>
+      <figure class="wide"><img src="/assets/img/parkcentral-arch-day.jpg" alt="Park Central entrance by day" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<section class="cb-band" id="callback">
-  <div class="wrap">
-    <div class="cb-head">
-      <span class="eyebrow">Prefer a call?</span>
-      <h3>Leave your number and we will call you.</h3>
-    </div>
-    <form class="cb-form" data-project="Park Central" data-place="Dundigal" novalidate>
-      <input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="80">
-      <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number" maxlength="20">
-      <input class="cb-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn champagne" type="submit">Request a call back</button>
-    </form>
-    <p class="cb-err" role="alert" hidden>Please enter your name and a 10-digit mobile number.</p>
-    <p class="cb-err cb-abroad-note" role="alert" hidden>Thank you for your interest. Our call-back service is for mobile numbers in India. From outside India, please call us on <a href="tel:+917893684545" data-lead="abroad-call">+91&nbsp;789 368 4545</a> between 9 AM and 7 PM India time, any day of the week, or message us on <a href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%20live%20outside%20India%20and%20would%20like%20to%20know%20more%20about%20Park%20Central." target="_blank" rel="noopener" data-lead="abroad">WhatsApp</a>.</p>
-    <p class="cb-note">We call between 9 AM and 7 PM, Monday to Saturday. Your number is used only to call you about Park Central.</p>
-    <p class="cb-note">Living outside India? Please call us on <a href="tel:+917893684545" data-lead="abroad-call">+91&nbsp;789 368 4545</a> between 9 AM and 7 PM India time, any day of the week, or message us on <a href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%20live%20outside%20India%20and%20would%20like%20to%20know%20more%20about%20Park%20Central." target="_blank" rel="noopener" data-lead="abroad">WhatsApp</a>.</p>
-    <div class="cb-done" hidden>
-      <h3 class="cb-done-title"></h3>
-      <p class="cb-done-text"></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Clear, marketable title</span>
-      <h2>Approvals</h2>
-      <hr class="survey">
-    </div>
-    <ul class="golden-list reveal">
-      <li>HMDA Final Layout Permit &mdash; Obtained</li>
-      <li>TG RERA &mdash; Reg.&nbsp;No.&nbsp;P02200002627</li>
-      <li>Indian Air Force NOC &mdash; Obtained</li>
-      <li>Final Layout Approved by the Dundigal Municipality</li>
-    </ul>
-    <p class="price-note reveal" style="margin-top:32px">Banking partners: ICICI Bank &middot; IDBI Bank &middot; Tata Capital</p>
-  </div>
-</section>
-
-
-<section>
-  <div class="wrap">
-    <div class="img-pair">
-      <img src="/assets/img/parkcentral-arch-day.jpg" alt="Park Central entrance arch" loading="lazy">
-      <img src="/assets/img/parkcentral-avenues2.jpg" alt="Park Central today — avenue plantation, street lights and internal roads" loading="lazy">
-    </div>
-    <div class="prose" style="margin-top:48px">
-      <p>The northern growth corridor region of Hyderabad and the most in-demand emerging location, Dundigal, is a quick drive from world-class schools, educational institutions and employment centres. Its transport infrastructure is excellent too, with superb connectivity to the rest of Hyderabad via the Outer Ring Road and regular buses linking the area to other parts of the city. With the proposed IT Park coming up in 300+ acres in Dundigal, along with a proposal from the government to provide incentives to companies that set up in this area, Dundigal is all set for explosive growth.</p>
-      <p>Set in the tranquility of Dundigal, away from all this hustle-and-bustle, is Park Central — a quiet, private and beautiful premium plotted development from Epic Developers, offering an exceptional array of home sites to choose from. Surrounded by first-class amenities, this exclusive development showcases pristine landscaping and is dotted with tree-lined avenues.</p>
-      <p>Well-planned internal street network, walking and jogging trails, robust storm, water, electrical and sanitary systems — you can rest assured about the high standards of development at Park Central. The place to build your dream home. The place to build upon your legacy.</p>
-    </div>
-    <div style="margin-top:48px">
-      <img src="/assets/img/arch-parkcentral.jpg" alt="Park Central entrance and landscaping" loading="lazy" style="width:100%; max-height:560px; object-fit:cover; object-position:50% 22%">
-    </div>
-    <div class="prose reveal" style="margin-top:56px; text-align:center">
-      <h3>A community rising</h3>
-      <p style="margin-top:10px">Homes are already coming up inside Park Central &mdash; lawns laid, avenue trees planted, and construction under way. Buy your plot in a community that is visibly taking shape.</p>
-    </div>
-    <div class="reveal" style="margin-top:32px">
-      <img src="/assets/img/parkcentral-homes-rising.jpg" alt="Homes under construction at Park Central" loading="lazy" style="width:100%; max-height:560px; object-fit:cover">
-    </div>
-    <div class="prose reveal" style="margin-top:56px; text-align:center">
-      <h3>Inside the gates</h3>
-      <p style="margin-top:10px">Avenues planted, roads laid and every plot marked on the ground.</p>
-    </div>
-    <div class="pc-gallery reveal" style="margin-top:32px">
-      <figure><img src="/assets/img/parkcentral-hero-1-gate.jpg" alt="Looking in through the entrance gates of Park Central" loading="lazy"><figcaption>Through the gates</figcaption></figure>
-      <figure><img src="/assets/img/parkcentral-hero-3-road.jpg" alt="An internal road at Park Central with homes coming up" loading="lazy"><figcaption>Internal roads</figcaption></figure>
-      <figure><img src="/assets/img/parkcentral-hero-2-avenue.jpg" alt="A tree-lined internal road at Park Central" loading="lazy"><figcaption>More internal roads</figcaption></figure>
-      <figure><img src="/assets/img/parkcentral-hero-4-plot72.jpg" alt="A marked plot at Park Central" loading="lazy"><figcaption>Every plot marked</figcaption></figure>
-    </div>
-    <div class="prose reveal" style="margin-top:64px; text-align:center">
-      <h3>See it for yourself</h3>
-      <p style="margin-top:10px">Walk the avenues and stand on the plots that are still available.</p>
-    </div>
-    <div class="btn-row reveal" style="margin-top:28px">
-      <a class="btn solid" data-lead="visit" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20schedule%20a%20site%20visit%20to%20Park%20Central%2C%20Dundigal.%20Please%20suggest%20available%20times." target="_blank" rel="noopener"><svg class="wa-glyph" viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 24.6 3 16 3zm7 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1.1 2.6 1.3.4.2.6.3.7.4.1.3.1 1-.2 1.8z"/></svg>Book a site visit</a>
-      <a class="btn" data-lead="visit-call" href="tel:+917893684545">Call 789 368 4545</a>
-    </div>
-  </div>
-</section>
-
-<section class="tint">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">At Park Central</span>
-      <h2>Amenities</h2>
-      <hr class="survey">
-    </div>
-    <div class="amenity-grid cols-5">
-      <div class="amenity"><img src="/assets/img/cp-a-1.svg" alt=""><p>Designer street lights with LEDs</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-2.svg" alt=""><p>Aesthetically designed main entrance</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-3.svg" alt=""><p>Underground water tank with individual supply connections to each plot</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-4.svg" alt=""><p>Rain water harvesting chambers for rain water percolation</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-5.svg" alt=""><p>Underground electrical connections with armoured cables to each plot</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-6.svg" alt=""><p>Black-topped roads with kerb stones on either side</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-7.svg" alt=""><p>Landscaped parks with avenue plantation</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-8.svg" alt=""><p>Underground drainage connections with eco-drain pipes</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-11.svg" alt=""><p>Play area for kids</p></div>
-      <div class="amenity"><img src="/assets/img/cp-a-2.svg" alt=""><p>Guard gated community</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap layout-figure">
-    <div class="section-head">
-      <span class="eyebrow">Park Central</span>
-      <h2>Layout plan</h2>
-      <hr class="survey">
-    </div>
-    <div id="layout" class="plan-layout" style="scroll-margin-top:90px">
+<!-- ========================= LAYOUT & AVAILABILITY ========================= -->
+<section class="pv-sec pv-plan" id="layout" style="scroll-margin-top:80px">
+  <div class="in">
+    <div class="pv-label">Master plan</div>
+    <h2 class="pv-h2">Layout &amp; available plots</h2>
+    <div class="plan-layout">
       <figure class="plan-figure">
         <img src="/assets/img/park2024-2-updated-RegNo-and-Date-2-Aug-24.jpg?v=3" alt="Park Central layout plan" loading="lazy">
       </figure>
@@ -241,54 +327,103 @@
             <tr><td>72</td><td>197</td><td>197</td></tr>
           </tbody>
         </table>
-        <p class="avail-foot">All sizes in sq. yds. Highlighted plots differ slightly in extent &mdash; registration is always as per the actual extent on the ground.</p>
-        <a class="btn solid avail-cta" data-lead="layout" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20check%20plot%20availability%20at%20Park%20Central%2C%20Dundigal." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <p class="avail-foot">All sizes in sq. yds. Highlighted plots differ slightly in extent — registration is always as per the actual extent on the ground.</p>
+        <a class="avail-cta" data-lead="layout" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20check%20plot%20availability%20at%20Park%20Central%2C%20Dundigal." target="_blank" rel="noopener">Enquire on WhatsApp</a>
       </aside>
     </div>
-    <p class="plan-permit-caption">HMDA Final Layout Permit No. 000009/LO/Plg/HMDA · 29 May 2024 · Dundigal, Hyderabad</p>
-    <p class="plan-price" style="text-align:center;margin:24px auto 0"><strong>West-facing from &#8377;38,000 / sq. yd.</strong></p>
+    <p class="permit">HMDA Final Layout Permit No. 000009/LO/Plg/HMDA · 29 May 2024 · Dundigal, Hyderabad</p>
   </div>
 </section>
 
-<section class="tint">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Park Central</span>
-      <h2>A golden site</h2>
-      <hr class="survey">
+<!-- ========================= FEATURES ========================= -->
+<section class="pv-sec pv-feat" id="features" style="background:var(--paper-deep)">
+  <div class="in">
+    <div class="pv-label">Features &amp; amenities</div>
+    <h2 class="pv-h2">Developed to a higher standard</h2>
+    <div class="grid" style="margin-top:36px">
+      <div class="row"><span class="dot">—</span><p>Guard-gated community with an aesthetically designed main entrance</p></div>
+      <div class="row"><span class="dot">—</span><p>Black-topped roads with kerb stones on either side</p></div>
+      <div class="row"><span class="dot">—</span><p>Underground water tank with individual supply connection to each plot</p></div>
+      <div class="row"><span class="dot">—</span><p>Underground electrical connections with armoured cables to each plot</p></div>
+      <div class="row"><span class="dot">—</span><p>Underground drainage with eco-drain pipes</p></div>
+      <div class="row"><span class="dot">—</span><p>Rainwater harvesting chambers for ground water recharge</p></div>
+      <div class="row"><span class="dot">—</span><p>Landscaped parks with avenue plantation and tree-lined roads</p></div>
+      <div class="row"><span class="dot">—</span><p>Designer LED street lighting throughout</p></div>
+      <div class="row"><span class="dot">—</span><p>Children's play area and walking / jogging trails</p></div>
+      <div class="row"><span class="dot">—</span><p>Clean, fresh air and awesome views of the Dundigal Air Force Academy</p></div>
     </div>
-    <ul class="golden-list">
-      <li>Cleaner and fresher air</li>
-      <li>Tranquil environs</li>
-      <li>Thoughtfully designed spaces</li>
-      <li>Well-planned internal street network</li>
-      <li>Well laid out plots</li>
-      <li>Walking and jogging trails</li>
-      <li>Rainwater harvesting</li>
-      <li>Concealed power, water and sewerage systems</li>
-      <li>Comfortably close to world-class educational institutions</li>
-      <li>Proximity to the ORR and other commuter routes</li>
-      <li>Within easy reach of major employment centres, banks and ATMs</li>
-      <li>Awesome views of the Dundigal Airforce Academy</li>
-      <li>Tree-lined avenues</li>
-      <li>The same obsessive attention to detail</li>
-    </ul>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Dundigal, Hyderabad</span>
-      <h2>Location</h2>
-      <hr class="survey">
+<!-- ========================= LOCATION ========================= -->
+<section class="pv-sec pv-loc" id="location">
+  <div class="in">
+    <div class="pv-label">Location</div>
+    <h2 class="pv-h2">Minutes from the ORR</h2>
+    <div class="grid" style="margin-top:36px">
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=17.621771,78.3919194&hl=en&z=16&output=embed" loading="lazy" title="Park Central location map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="times reveal">
+        <ul>
+          <li><span class="place">ORR Exit 5</span><span class="mins">6 min</span></li>
+          <li><span class="place">Aparna Dharti</span><span class="mins">Adjacent</span></li>
+          <li><span class="place">Dundigal Air Force Academy</span><span class="mins">5 min</span></li>
+          <li><span class="place">Bahadurpally / Kompally belt</span><span class="mins">15 min</span></li>
+          <li><span class="place">Proposed IT Park (300+ acres)</span><span class="mins">Nearby</span></li>
+        </ul>
+        <div class="pv-cta" style="margin-top:30px">
+          <a class="pv-btn solid" href="https://maps.google.com/?daddr=17.621771,78.3919194" target="_blank" rel="noopener" style="color:var(--ink)">Get Directions</a>
+          <a class="pv-btn outline" data-lead="loc-visit" href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%27d%20like%20to%20schedule%20a%20site%20visit%20to%20Park%20Central%2C%20Dundigal." target="_blank" rel="noopener" style="color:var(--ink);border-color:var(--line)">Book a Site Visit</a>
+        </div>
+      </div>
     </div>
-    <div class="map-frame">
-      <iframe src="https://www.google.com/maps?q=17.621771,78.3919194&hl=en&z=17&output=embed" loading="lazy" title="Park Central location map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ========================= PAYMENT & APPROVALS ========================= -->
+<section class="pv-sec pv-pay" id="payment">
+  <div class="in">
+    <div class="pv-label">Pricing &amp; payment</div>
+    <h2 class="pv-h2">Simple and transparent</h2>
+    <div class="steps">
+      <div class="step"><div class="n">₹40,000</div><div class="t">West facing · per sq. yd.</div><p>East facing plots at +₹1,000 per sq. yd. Spot-booking benefit of ₹500 per sq. yd.</p></div>
+      <div class="step"><div class="n">₹5,00,000</div><div class="t">Booking advance</div><p>Reserves your chosen plot while the paperwork is prepared.</p></div>
+      <div class="step"><div class="n">30 days</div><div class="t">Balance &amp; sale deed</div><p>Full payment within 30 days of booking. Sale deed on receipt of 100% of the plot cost. Stamp duty and registration extra.</p></div>
     </div>
-    <div class="btn-row" style="margin-top:36px">
-      <a class="btn gold" href="https://maps.google.com/?daddr=17.621771,78.3919194" target="_blank" rel="noopener">Get Directions</a>
-      <a class="btn solid" data-lead="location" href="#callback">Request a call back</a>
+    <div class="approvals">
+      <div class="a">HMDA Final Layout Permit — Obtained</div>
+      <div class="a">TG RERA — Reg. No. P02200002627</div>
+      <div class="a">Indian Air Force NOC — Obtained</div>
+      <div class="a">Final Layout approved by Dundigal Municipality</div>
+      <div class="a">Clear, marketable title</div>
+      <div class="a">On bank panel — ICICI · IDBI · Tata Capital</div>
+    </div>
+    <div class="dl">
+      <a class="pv-btn solid" href="/assets/docs/Park-Central-Brochure.pdf?v=3" target="_blank" rel="noopener" style="color:var(--ink)">Download Brochure</a>
+      <a class="pv-btn outline" href="/assets/docs/Park-Central-Price-List.pdf?v=6" target="_blank" rel="noopener" style="color:var(--ink);border-color:var(--line)">Price List</a>
+      <a class="pv-btn outline" href="/assets/docs/Park-Central-Layout-Availability.pdf?v=2" target="_blank" rel="noopener" style="color:var(--ink);border-color:var(--line)">Layout &amp; Availability</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ENQUIRE (callback) ========================= -->
+<section class="pv-sec pv-enquire" id="enquire" style="scroll-margin-top:70px">
+  <div class="in">
+    <div class="pv-label">Register your interest</div>
+    <h2 class="pv-h2">Leave your number and we will call you</h2>
+    <form class="cb-form" data-project="Park Central" data-place="Dundigal" novalidate>
+      <input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" maxlength="80">
+      <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number" maxlength="20">
+      <input class="cb-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="cb-submit" type="submit">Request a call back</button>
+    </form>
+    <p class="cb-err" role="alert" hidden>Please enter your name and a 10-digit mobile number.</p>
+    <p class="cb-err cb-abroad-note" role="alert" hidden>Thank you for your interest. Our call-back service is for mobile numbers in India. From outside India, please call us on <a href="tel:+917893684545" data-lead="abroad-call">+91&nbsp;789 368 4545</a> between 9 AM and 7 PM India time, any day of the week, or message us on <a href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%20live%20outside%20India%20and%20would%20like%20to%20know%20more%20about%20Park%20Central." target="_blank" rel="noopener" data-lead="abroad">WhatsApp</a>.</p>
+    <p class="cb-note">We call between 9 AM and 7 PM, Monday to Saturday. Your number is used only to call you about Park Central. Living outside India? Please call us on <a href="tel:+917893684545" data-lead="abroad-call">+91&nbsp;789 368 4545</a> or message us on <a href="https://wa.me/917893684545?text=Hello%20Epic%20Developers%2C%20I%20live%20outside%20India%20and%20would%20like%20to%20know%20more%20about%20Park%20Central." target="_blank" rel="noopener" data-lead="abroad">WhatsApp</a>.</p>
+    <div class="cb-done" hidden>
+      <h3 class="cb-done-title"></h3>
+      <p class="cb-done-text"></p>
     </div>
   </div>
 </section>
@@ -341,12 +476,23 @@
 </button>
 
 <script>
-/* Available plots: always read live from the booking system. The static list above is only the fallback if the system cannot be reached. */
+/* ---- sticky sub-nav: active section highlight + smooth scroll ---- */
+(function(){
+  var nav=document.getElementById("pv-subnav"); if(!nav) return;
+  var links=[].slice.call(nav.querySelectorAll(".pv-sn-links a"));
+  var map=links.map(function(a){var id=a.getAttribute("href").slice(1);return {a:a,el:document.getElementById(id)};}).filter(function(x){return x.el;});
+  function onScroll(){
+    var y=window.scrollY+120, cur=null;
+    map.forEach(function(x){ if(x.el.offsetTop<=y) cur=x; });
+    links.forEach(function(a){a.classList.remove("active");});
+    if(cur) cur.a.classList.add("active");
+  }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+})();
+
+/* ---- live availability from the booking system (fallback = static table) ---- */
 (function(){
   var API="https://epic-reserve-api.onrender.com", TOTAL=77;
-  /* the page loads pictures as you scroll, which can push the plots down after the jump, so land on them again once things settle */
-  var hb=document.querySelector('a[data-lead="hero"][href="#layout"]'), L=document.getElementById("layout");
-  if(hb&&L) hb.addEventListener("click",function(e){e.preventDefault();var go=function(b){L.scrollIntoView({behavior:b,block:"start"})};go("auto");[500,1200,2500].forEach(function(t){setTimeout(function(){go("auto")},t)});history.replaceState(null,"","#layout")});
   fetch(API+"/api/config",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     var p=j&&j.projects&&j.projects.parkcentral; if(!p||!p.plots) return;
     var ids=Object.keys(p.plots).sort(function(a,b){return a-b}), tb=document.querySelector("#avail-table tbody");
@@ -354,7 +500,7 @@
     tb.innerHTML=ids.map(function(n){var x=p.plots[n],l=x.layoutArea||x.area;return '<tr'+(l!==x.area?' class="diff"':'')+'><td>'+n+'</td><td>'+l+'</td><td>'+x.area+'</td></tr>'}).join("");
     var a=ids.length, sub=document.getElementById("avail-sub"), st=document.getElementById("avail-stat");
     if(sub) sub.textContent=a+" of "+TOTAL+" remaining";
-    if(st) st.innerHTML=(TOTAL-a)+" sold &middot; "+a+" available";
+    if(st) st.textContent=a+" available";
   }).catch(function(){});
 })();
 </script>
